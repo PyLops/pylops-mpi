@@ -1,3 +1,4 @@
+import numbers
 from typing import Any, NewType, Optional
 
 from mpi4py import MPI
@@ -140,7 +141,7 @@ class DistributedMixIn:
 
         """
         if deps.nccl_enabled and base_comm_nccl is not None:
-            if isinstance(send_buf, (tuple, list, int)):
+            if isinstance(send_buf, (tuple, list, numbers.Number)):
                 return nccl_allgather(base_comm_nccl, send_buf, recv_buf)
             else:
                 send_shapes = base_comm.allgather(send_buf.shape)
@@ -148,7 +149,7 @@ class DistributedMixIn:
                 raw_recv = nccl_allgather(base_comm_nccl, padded_send, recv_buf if recv_buf else padded_recv)
                 return _unroll_allgather_recv(raw_recv, padded_send.shape, send_shapes)
         else:
-            if isinstance(send_buf, (tuple, list, int)):
+            if isinstance(send_buf, (tuple, list, numbers.Number)):
                 return base_comm.allgather(send_buf)
             return mpi_allgather(base_comm, send_buf, recv_buf, engine)
 
@@ -182,7 +183,7 @@ class DistributedMixIn:
 
         """
         if deps.nccl_enabled and base_comm_nccl is not None:
-            if isinstance(send_buf, (tuple, list, int)):
+            if isinstance(send_buf, (tuple, list, numbers.Number)):
                 return nccl_allgather(sub_comm, send_buf, recv_buf)
             else:
                 send_shapes = sub_comm._allgather_subcomm(send_buf.shape)
