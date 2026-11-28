@@ -1239,7 +1239,7 @@ class DistributedArray(DistributedMixIn):
             For :class:`Partition.BROADCAST` and :class:`Partition.UNSAFE_BROADCAST`, all local shapes must be identical
             across ranks.
         """
-        local_shapes = self.base_comm.allgather(local_shape)
+        local_shapes = self._allgather(self.base_comm, None, local_shape)
         global_shape = list(local_shapes[0])
         ref_shape = local_shapes[0]
         if self.partition is Partition.SCATTER:
@@ -1301,7 +1301,7 @@ class DistributedArray(DistributedMixIn):
         ncp = get_module(self.engine)
         if cells_front is not None:
             # cells_front is small array of int. Explicitly use MPI
-            total_cells_front = self.base_comm.allgather(cells_front) + [0]
+            total_cells_front = self._allgather(self.base_comm, None, cells_front) + [0]
             # Read cells_front which needs to be sent to rank + 1(cells_front for rank + 1)
             cells_front = total_cells_front[self.rank + 1]
             send_buf = ncp.take(
@@ -1350,7 +1350,7 @@ class DistributedArray(DistributedMixIn):
                     engine=self.engine,
                 )
         if cells_back is not None:
-            total_cells_back = self.base_comm.allgather(cells_back) + [0]
+            total_cells_back = self._allgather(self.base_comm, None, cells_back) + [0]
             # Read cells_back which needs to be sent to rank - 1(cells_back for rank - 1)
             cells_back = total_cells_back[self.rank - 1]
             send_buf = ncp.take(

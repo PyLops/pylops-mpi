@@ -115,7 +115,8 @@ def reshaped(
             # Gather local sizes in one call for arr and x as they
             # share the same communicator
             sizes = np.asarray(
-                x.base_comm.allgather(
+                x._allgather(
+                    x.base_comm, None,
                     (int(np.prod(arr.local_shape)), int(np.prod(x.local_shape)))
                 )
             )
