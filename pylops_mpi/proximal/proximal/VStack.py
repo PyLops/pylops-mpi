@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Sequence
 
 from pyproximal.ProxOperator import _check_tau
 
@@ -17,14 +17,14 @@ class MPIProxStackedVStack(MPIProxOperator):
 
     Parameters
     ----------
-    ops : :obj:`tuple`, optional
+    ops : :obj:`tuple`
         Distributed proximal operators to be stacked
 
     """
 
     def __init__(
         self,
-        ops: list[MPIProxOperator],
+        ops: Sequence[MPIProxOperator],
     ) -> None:
         self.ops = ops
 
