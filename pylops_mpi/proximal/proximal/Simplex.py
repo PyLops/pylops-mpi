@@ -26,7 +26,7 @@ class MPISimplex(MPIProxOperator):
 
     Parameters
     ----------
-    dims : :obj:`tuple`, optional
+    dims : :obj:`tuple`
         Dimensions of the local matrix onto which the input vector is reshaped.
         More specifically, ``dims[0]`` must match the number of
         :class:`pylops_mpi.DistributedArray` objects in the input
