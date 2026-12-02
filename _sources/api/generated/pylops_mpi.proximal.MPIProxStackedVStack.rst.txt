@@ -1,0 +1,45 @@
+﻿pylops\_mpi.proximal.MPIProxStackedVStack
+=========================================
+
+.. currentmodule:: pylops_mpi.proximal
+
+.. autoclass:: MPIProxStackedVStack
+
+    .. rubric:: Methods
+
+    .. autosummary::
+    
+        ~MPIProxStackedVStack.__init__
+        ~MPIProxStackedVStack.postcomposition
+        ~MPIProxStackedVStack.precomposition
+        ~MPIProxStackedVStack.prox
+        ~MPIProxStackedVStack.proxdual
+
+
+
+
+
+
+
+
+.. raw:: html
+
+     <div style='clear:both'></div>
+
+
+.. include:: backreferences/pylops_mpi.proximal.MPIProxStackedVStack.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>
+
+
+
+
+
+
+
+
+
+
+

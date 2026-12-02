@@ -58,7 +58,7 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="pylops_mpi.proximal.proximal.MPIL2" href="pylops_mpi.proximal.proximal.MPIL2.html" />
+    <link rel="next" title="pylops_mpi.proximal.MPIL2" href="pylops_mpi.proximal.MPIL2.html" />
     <link rel="prev" title="pylops_mpi.waveeqprocessing.MPIMDC" href="pylops_mpi.waveeqprocessing.MPIMDC.html" />
     
     <script src="../../_static/require.js"></script>
@@ -466,8 +466,10 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pylops_mpi.proximal.MPIProxOperator</a></li>
 </ul>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.proximal.MPIL2.html">pylops_mpi.proximal.proximal.MPIL2</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.proximal.MPIL21.html">pylops_mpi.proximal.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIL2.html">pylops_mpi.proximal.MPIL2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIL21.html">pylops_mpi.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPISimplex.html">pylops_mpi.proximal.MPISimplex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIProxStackedVStack.html">pylops_mpi.proximal.MPIProxStackedVStack</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pylops_mpi.optimization.cls_basic.CG.html">pylops_mpi.optimization.cls_basic.CG</a></li>
@@ -608,7 +610,22 @@ array and the creation of the output <a class="reference internal" href="pylops_
 </div>
 </dd></dl>
 
-<div style='clear:both'></div><div style='clear:both'></div></section>
+<div style='clear:both'></div><section id="examples-using-pylops-mpi-proximal-mpiproxoperator">
+<h2>Examples using <code class="docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPIProxOperator</span></code><a class="headerlink" href="#examples-using-pylops-mpi-proximal-mpiproxoperator" title="Link to this heading">#</a></h2>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the pylops_mpi.proximal module, and more specifically how to create and apply PyProximal operators to distributed array."><img alt="" src="../../_images/sphx_glr_plot_prox_thumb.png" />
+<p><a class="reference internal" href="../../gallery/plot_prox.html"><span class="doc">Proximal operators</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Proximal operators</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the solvers in the pylops_mpi.proximal.optimization module."><img alt="" src="../../_images/sphx_glr_plot_proxsolver_thumb.png" />
+<p><a class="reference internal" href="../../gallery/plot_proxsolver.html"><span class="doc">Proximal solvers</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Proximal solvers</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This tutorial builds on the pylops.avo.poststack.PoststackLinearModelling operator to model 1d post-stack seismic traces 1d profiles of the subsurface acoustic impedence by means of the following equation"><img alt="" src="../../_images/sphx_glr_poststack_thumb.png" />
+<p><a class="reference internal" href="../../tutorials/poststack.html"><span class="doc">Post Stack Inversion - 3D</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Post Stack Inversion - 3D</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="In other words, the modelling operator becomes"><img alt="" src="../../_images/sphx_glr_reflectivity_thumb.png" />
+<p><a class="reference internal" href="../../tutorials/reflectivity.html"><span class="doc">Reflectivity Inversion - 3D</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Reflectivity Inversion - 3D</div>
+</div></div><div style='clear:both'></div></section>
+</section>
 
 
                 </article>
@@ -630,11 +647,11 @@ array and the creation of the output <a class="reference internal" href="pylops_
       </div>
     </a>
     <a class="right-next"
-       href="pylops_mpi.proximal.proximal.MPIL2.html"
+       href="pylops_mpi.proximal.MPIL2.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">pylops_mpi.proximal.proximal.MPIL2</p>
+        <p class="prev-next-title">pylops_mpi.proximal.MPIL2</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -658,6 +675,7 @@ array and the creation of the output <a class="reference internal" href="pylops_
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pylops_mpi.proximal.MPIProxOperator"><code class="docutils literal notranslate"><span class="pre">MPIProxOperator</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-using-pylops-mpi-proximal-mpiproxoperator">Examples using <code class="docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPIProxOperator</span></code></a></li>
 </ul>
   </nav></div>
 

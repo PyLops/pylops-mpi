@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**05:18.174** total execution time for 5 files **from tutorials**:
+**11:16.512** total execution time for 5 files **from tutorials**:
 
 .. container::
 
@@ -33,17 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_tutorials_poststack.py` (``poststack.py``)
-     - 04:28.338
+     - 09:37.733
      - 0.0
    * - :ref:`sphx_glr_tutorials_reflectivity.py` (``reflectivity.py``)
-     - 00:43.908
+     - 01:25.569
      - 0.0
    * - :ref:`sphx_glr_tutorials_mdd.py` (``mdd.py``)
-     - 00:04.348
+     - 00:10.774
      - 0.0
    * - :ref:`sphx_glr_tutorials_lsm.py` (``lsm.py``)
-     - 00:01.577
+     - 00:02.430
      - 0.0
    * - :ref:`sphx_glr_tutorials_benchmarking.py` (``benchmarking.py``)
-     - 00:00.003
+     - 00:00.005
      - 0.0

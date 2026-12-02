@@ -477,7 +477,7 @@
 
 
 <div class="viewcode-block" id="MPIL21">
-<a class="viewcode-back" href="../../../../api/generated/pylops_mpi.proximal.proximal.MPIL21.html#pylops_mpi.proximal.proximal.MPIL21">[docs]</a>
+<a class="viewcode-back" href="../../../../api/generated/pylops_mpi.proximal.MPIL21.html#pylops_mpi.proximal.MPIL21">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MPIL21</span><span class="p">(</span><span class="n">MPIProxOperator</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">""":math:`L_{2,1}` proximal operator.</span>
 
@@ -573,9 +573,7 @@
         <span class="n">distrsum2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum_squared</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
         <span class="c1"># Compute prox for each distributed array</span>
-        <span class="n">distrstacked</span> <span class="o">=</span> <span class="n">StackedDistributedArray</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="n">iarr</span><span class="p">]</span><span class="o">.</span><span class="n">empty_like</span><span class="p">()</span> <span class="k">for</span> <span class="n">iarr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="p">)]</span>
-        <span class="p">)</span>
+        <span class="n">distrstacked</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">empty_like</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">iarr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="p">):</span>
             <span class="n">distrstacked</span><span class="p">[</span><span class="n">iarr</span><span class="p">]</span><span class="o">.</span><span class="n">local_array</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="mi">1</span>
@@ -596,9 +594,7 @@
         <span class="n">distrsum2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sum_squared</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
         <span class="c1"># Compute prox for each distributed array</span>
-        <span class="n">distrstacked</span> <span class="o">=</span> <span class="n">StackedDistributedArray</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="n">iarr</span><span class="p">]</span><span class="o">.</span><span class="n">empty_like</span><span class="p">()</span> <span class="k">for</span> <span class="n">iarr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="p">)]</span>
-        <span class="p">)</span>
+        <span class="n">distrstacked</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">empty_like</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">iarr</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ndim</span><span class="p">):</span>
             <span class="n">distrstacked</span><span class="p">[</span><span class="n">iarr</span><span class="p">]</span><span class="o">.</span><span class="n">local_array</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">sigma</span>

@@ -1,7 +1,7 @@
-﻿pylops\_mpi.proximal.proximal.MPIL21
-====================================
+﻿pylops\_mpi.proximal.MPIL21
+===========================
 
-.. currentmodule:: pylops_mpi.proximal.proximal
+.. currentmodule:: pylops_mpi.proximal
 
 .. autoclass:: MPIL21
 
@@ -28,7 +28,7 @@
      <div style='clear:both'></div>
 
 
-.. include:: backreferences/pylops_mpi.proximal.proximal.MPIL21.examples
+.. include:: backreferences/pylops_mpi.proximal.MPIL21.examples
 
 .. raw:: html
 

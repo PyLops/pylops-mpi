@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     
-        <title>pylops_mpi.proximal.proximal.MPIL2 &#8212; PyLops-MPI</title>
+        <title>pylops_mpi.proximal.MPIL21 &#8212; PyLops-MPI</title>
     
 
   
@@ -55,13 +55,13 @@
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/pylops_mpi.proximal.proximal.MPIL2';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/pylops_mpi.proximal.MPIL21';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="pylops_mpi.proximal.proximal.MPIL21" href="pylops_mpi.proximal.proximal.MPIL21.html" />
-    <link rel="prev" title="pylops_mpi.proximal.MPIProxOperator" href="pylops_mpi.proximal.MPIProxOperator.html" />
+    <link rel="next" title="pylops_mpi.proximal.MPISimplex" href="pylops_mpi.proximal.MPISimplex.html" />
+    <link rel="prev" title="pylops_mpi.proximal.MPIL2" href="pylops_mpi.proximal.MPIL2.html" />
     
     <script src="../../_static/require.js"></script>
 
@@ -468,8 +468,10 @@
 <li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIProxOperator.html">pylops_mpi.proximal.MPIProxOperator</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pylops_mpi.proximal.proximal.MPIL2</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.proximal.MPIL21.html">pylops_mpi.proximal.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIL2.html">pylops_mpi.proximal.MPIL2</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pylops_mpi.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPISimplex.html">pylops_mpi.proximal.MPISimplex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pylops_mpi.proximal.MPIProxStackedVStack.html">pylops_mpi.proximal.MPIProxStackedVStack</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="pylops_mpi.optimization.cls_basic.CG.html">pylops_mpi.optimization.cls_basic.CG</a></li>
@@ -549,7 +551,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">PyLops MPI API</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pylops_mpi.proximal.proximal.MPIL2</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pylops_mpi.proximal.MPIL21</span></li>
   </ul>
 </nav>
 </div>
@@ -566,82 +568,60 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="pylops-mpi-proximal-proximal-mpil2">
-<h1>pylops_mpi.proximal.proximal.MPIL2<a class="headerlink" href="#pylops-mpi-proximal-proximal-mpil2" title="Link to this heading">#</a></h1>
+  <section id="pylops-mpi-proximal-mpil21">
+<h1>pylops_mpi.proximal.MPIL21<a class="headerlink" href="#pylops-mpi-proximal-mpil21" title="Link to this heading">#</a></h1>
 <dl class="py class">
-<dt class="sig sig-object py" id="pylops_mpi.proximal.proximal.MPIL2">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pylops_mpi.proximal.proximal.</span></span><span class="sig-name descname"><span class="pre">MPIL2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Op</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qgrad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">niter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cgls'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs_solver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pylops_mpi/proximal/proximal/L2.html#MPIL2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylops_mpi.proximal.proximal.MPIL2" title="Link to this definition">#</a></dt>
-<dd><p>L2 Norm proximal operator.</p>
-<p>Implement a distributed version of the L2 norm proximal operator.</p>
+<dt class="sig sig-object py" id="pylops_mpi.proximal.MPIL21">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pylops_mpi.proximal.</span></span><span class="sig-name descname"><span class="pre">MPIL21</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ndim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pylops_mpi/proximal/proximal/L21.html#MPIL21"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylops_mpi.proximal.MPIL21" title="Link to this definition">#</a></dt>
+<dd><p><span class="math notranslate nohighlight">\(L_{2,1}\)</span> proximal operator.</p>
+<p>Implement a distributed version of the <span class="math notranslate nohighlight">\(L_{2,1}\)</span> matrix norm.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>Op</strong><span class="classifier"><a class="reference internal" href="pylops_mpi.MPILinearOperator.html#pylops_mpi.MPILinearOperator" title="pylops_mpi.MPILinearOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pylops_mpi.MPILinearOperator</span></code></a>, optional</span></dt><dd><p>MPI-enabled PyLops Linear Operator</p>
+<dt><strong>ndim</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of dimensions <span class="math notranslate nohighlight">\(N_{dim}\)</span>. Used to reshape the input array
+in a matrix of size <span class="math notranslate nohighlight">\(N_{dim} \times N'_{x}\)</span> where
+<span class="math notranslate nohighlight">\(N'_x = \frac{N_x}{N_{dim}}\)</span>. Note that the input
+vector <code class="docutils literal notranslate"><span class="pre">x</span></code> must be a <a class="reference internal" href="pylops_mpi.StackedDistributedArray.html#pylops_mpi.StackedDistributedArray" title="pylops_mpi.StackedDistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.StackedDistributedArray</span></code></a>
+that contains <code class="docutils literal notranslate"><span class="pre">ndim</span></code> <a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>.</p>
 </dd>
-<dt><strong>b</strong><span class="classifier"><a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>, optional</span></dt><dd><p>Data vector</p>
-</dd>
-<dt><strong>q</strong><span class="classifier"><a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>, optional</span></dt><dd><p>Dot vector</p>
-</dd>
-<dt><strong>sigma</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Multiplicative coefficient of L2 norm</p>
-</dd>
-<dt><strong>alpha</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code></a>, optional</span></dt><dd><p>Multiplicative coefficient of dot product</p>
-</dd>
-<dt><strong>qgrad</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a>, optional</span></dt><dd><p>Add q term to gradient (<code class="docutils literal notranslate"><span class="pre">True</span></code>) or not (<code class="docutils literal notranslate"><span class="pre">False</span></code>)</p>
-</dd>
-<dt><strong>niter</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a> or <code class="xref py py-obj docutils literal notranslate"><span class="pre">func</span></code>, optional</span></dt><dd><p>Number of iterations of iterative scheme used to compute the proximal.
-This can be a constant number or a function that is called passing a
-counter which keeps track of how many times the <code class="docutils literal notranslate"><span class="pre">prox</span></code> method has
-been invoked before and returns the <code class="docutils literal notranslate"><span class="pre">niter</span></code> to be used.</p>
-</dd>
-<dt><strong>x0</strong><span class="classifier"><a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>, optional</span></dt><dd><p>Initial vector. If <code class="docutils literal notranslate"><span class="pre">Op</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, this must be passed.</p>
-</dd>
-<dt><strong>warm</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a>, optional</span></dt><dd><p>Warm start (<code class="docutils literal notranslate"><span class="pre">True</span></code>) or not (<code class="docutils literal notranslate"><span class="pre">False</span></code>). Uses estimate from previous
-call of <code class="docutils literal notranslate"><span class="pre">prox</span></code> method.</p>
-</dd>
-<dt><strong>solver</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><div class="versionadded">
-<p><span class="versionmodified added">Added in version 0.11.0.</span></p>
-</div>
-<p>Name of solver to use with non-explicit operators:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">cg</span></code> to use <a class="reference internal" href="pylops_mpi.optimization.basic.cg.html#pylops_mpi.optimization.basic.cg" title="pylops_mpi.optimization.basic.cg"><code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.basic.cg</span></code></a> on the
-normal equations;</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">cgls</span></code> to use <a class="reference external" href="https://pylops.readthedocs.io/en/stable/api/generated/pylops.optimization.basic.cgls.html#pylops.optimization.basic.cgls" title="(in PyLops dev)"><code class="xref py py-func docutils literal notranslate"><span class="pre">pylops.optimization.basic.cgls</span></code></a> on the
-regularized system of equations;</p></li>
-</ul>
-</dd>
-<dt><strong>**kwargs_solver</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dict</span></code></a>, optional</span></dt><dd><p>Dictionary containing extra arguments for the solver selected
-via the <code class="docutils literal notranslate"><span class="pre">solver</span></code> parameter.</p>
+<dt><strong>sigma</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">float</span></code></a>, optional</span></dt><dd><p>Multiplicative coefficient of <span class="math notranslate nohighlight">\(L_{2,1}\)</span> norm</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<p>This is a distributed implementation of the <span class="math notranslate nohighlight">\(L_{2}\)</span> norm.</p>
-<p>The norm evaluation simply requires the evaluation of the norm of
-the underlying distributed array.</p>
-<p>The proximal operator in the case where <code class="docutils literal notranslate"><span class="pre">Op</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> are not None
-requires the solution of a distributed inversion via the
-<a class="reference internal" href="pylops_mpi.optimization.basic.cg.html#pylops_mpi.optimization.basic.cg" title="pylops_mpi.optimization.basic.cg"><code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.basic.cg</span></code></a> or
-<a class="reference internal" href="pylops_mpi.optimization.basic.cgls.html#pylops_mpi.optimization.basic.cgls" title="pylops_mpi.optimization.basic.cgls"><code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.basic.cgls</span></code></a> solvers.</p>
+<p>This is a distributed implementation of the <span class="math notranslate nohighlight">\(L_{2,1}\)</span> norm.</p>
+<p>The matrix is here represented as a <a class="reference internal" href="pylops_mpi.StackedDistributedArray.html#pylops_mpi.StackedDistributedArray" title="pylops_mpi.StackedDistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.StackedDistributedArray</span></code></a>
+with each column corresponding to a <a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>.</p>
+<p>The norm evaluation simply requires the creation of an intermediate
+<a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a> that contains the sum of the square
+root of the sum of the squares of the corresponding elements in the
+<a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a> of the
+<a class="reference internal" href="pylops_mpi.StackedDistributedArray.html#pylops_mpi.StackedDistributedArray" title="pylops_mpi.StackedDistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.StackedDistributedArray</span></code></a>
+the underlying distributed array. This is further reduced by computing the
+L1 norm.</p>
+<p>The proximal operator requires once again the creation of the same intermediate
+<a class="reference internal" href="pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>, followed by a per-element
+independent re-scaling.</p>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code>([Op, b, q, sigma, alpha, qgrad, ...])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code>(ndim[, sigma])</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad</span></code>(x)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">postcomposition</span></code>(sigma)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">postcomposition</span></code>(sigma)</p></td>
 <td><p>Postcomposition</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">precomposition</span></code>(a, b)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">precomposition</span></code>(a, b)</p></td>
 <td><p>Precomposition</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">prox</span></code>(*args, **kwargs)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">prox</span></code>(**kwargs)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">proxdual</span></code>(**kwargs)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">proxdual</span></code>(**kwargs)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">sum_squared</span></code>(x)</p></td>
 <td><p></p></td>
 </tr>
 </tbody>
@@ -649,7 +629,13 @@ requires the solution of a distributed inversion via the
 </div>
 </dd></dl>
 
-<div style='clear:both'></div><div style='clear:both'></div></section>
+<div style='clear:both'></div><section id="examples-using-pylops-mpi-proximal-mpil21">
+<h2>Examples using <code class="docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPIL21</span></code><a class="headerlink" href="#examples-using-pylops-mpi-proximal-mpil21" title="Link to this heading">#</a></h2>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the use of the pylops_mpi.proximal module, and more specifically how to create and apply PyProximal operators to distributed array."><img alt="" src="../../_images/sphx_glr_plot_prox_thumb.png" />
+<p><a class="reference internal" href="../../gallery/plot_prox.html"><span class="doc">Proximal operators</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Proximal operators</div>
+</div></div><div style='clear:both'></div></section>
+</section>
 
 
                 </article>
@@ -662,20 +648,20 @@ requires the solution of a distributed inversion via the
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="pylops_mpi.proximal.MPIProxOperator.html"
+       href="pylops_mpi.proximal.MPIL2.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pylops_mpi.proximal.MPIProxOperator</p>
+        <p class="prev-next-title">pylops_mpi.proximal.MPIL2</p>
       </div>
     </a>
     <a class="right-next"
-       href="pylops_mpi.proximal.proximal.MPIL21.html"
+       href="pylops_mpi.proximal.MPISimplex.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">pylops_mpi.proximal.proximal.MPIL21</p>
+        <p class="prev-next-title">pylops_mpi.proximal.MPISimplex</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -698,7 +684,8 @@ requires the solution of a distributed inversion via the
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pylops_mpi.proximal.proximal.MPIL2"><code class="docutils literal notranslate"><span class="pre">MPIL2</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pylops_mpi.proximal.MPIL21"><code class="docutils literal notranslate"><span class="pre">MPIL21</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-using-pylops-mpi-proximal-mpil21">Examples using <code class="docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPIL21</span></code></a></li>
 </ul>
   </nav></div>
 

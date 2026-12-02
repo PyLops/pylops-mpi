@@ -1,0 +1,45 @@
+﻿pylops\_mpi.proximal.MPISimplex
+===============================
+
+.. currentmodule:: pylops_mpi.proximal
+
+.. autoclass:: MPISimplex
+
+    .. rubric:: Methods
+
+    .. autosummary::
+    
+        ~MPISimplex.__init__
+        ~MPISimplex.postcomposition
+        ~MPISimplex.precomposition
+        ~MPISimplex.prox
+        ~MPISimplex.proxdual
+
+
+
+
+
+
+
+
+.. raw:: html
+
+     <div style='clear:both'></div>
+
+
+.. include:: backreferences/pylops_mpi.proximal.MPISimplex.examples
+
+.. raw:: html
+
+     <div style='clear:both'></div>
+
+
+
+
+
+
+
+
+
+
+

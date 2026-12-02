@@ -468,8 +468,10 @@
 <li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.MPIProxOperator.html">pylops_mpi.proximal.MPIProxOperator</a></li>
 </ul>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.proximal.MPIL2.html">pylops_mpi.proximal.proximal.MPIL2</a></li>
-<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.proximal.MPIL21.html">pylops_mpi.proximal.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.MPIL2.html">pylops_mpi.proximal.MPIL2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.MPIL21.html">pylops_mpi.proximal.MPIL21</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.MPISimplex.html">pylops_mpi.proximal.MPISimplex</a></li>
+<li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.proximal.MPIProxStackedVStack.html">pylops_mpi.proximal.MPIProxStackedVStack</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="generated/pylops_mpi.optimization.cls_basic.CG.html">pylops_mpi.optimization.cls_basic.CG</a></li>
@@ -701,11 +703,17 @@ large-scale linear algebra operations, inversions and computations.</p>
 <h3>Basic Operators<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.proximal.MPIL2.html#pylops_mpi.proximal.proximal.MPIL2" title="pylops_mpi.proximal.proximal.MPIL2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPIL2</span></code></a>([Op, b, q, sigma, alpha, qgrad, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.MPIL2.html#pylops_mpi.proximal.MPIL2" title="pylops_mpi.proximal.MPIL2"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPIL2</span></code></a>([Op, b, q, sigma, alpha, qgrad, ...])</p></td>
 <td><p>L2 Norm proximal operator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.proximal.MPIL21.html#pylops_mpi.proximal.proximal.MPIL21" title="pylops_mpi.proximal.proximal.MPIL21"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPIL21</span></code></a>(ndim[, sigma])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.MPIL21.html#pylops_mpi.proximal.MPIL21" title="pylops_mpi.proximal.MPIL21"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPIL21</span></code></a>(ndim[, sigma])</p></td>
 <td><p><span class="math notranslate nohighlight">\(L_{2,1}\)</span> proximal operator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.MPISimplex.html#pylops_mpi.proximal.MPISimplex" title="pylops_mpi.proximal.MPISimplex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPISimplex</span></code></a>(dims, radius[, maxiter, ftol, ...])</p></td>
+<td><p>Simplex proximal operator.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pylops_mpi.proximal.MPIProxStackedVStack.html#pylops_mpi.proximal.MPIProxStackedVStack" title="pylops_mpi.proximal.MPIProxStackedVStack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MPIProxStackedVStack</span></code></a>(ops)</p></td>
+<td><p>Vertical stacking operator.</p></td>
 </tr>
 </tbody>
 </table>
