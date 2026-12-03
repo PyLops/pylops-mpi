@@ -1,6 +1,15 @@
+# 0.9.0
+* Reduced memory use and communication in `pylops_mpi.DistributedArray`, `pylops_mpi.StackedDistributedArray` and the `pylops_mpi.optimization.cg` and `pylops_mpi.optimization.cgls` solvers through in-place arithmetic and fused reductions.
+* Fixed `pylops_mpi.optimization.cgls` damping coefficient
+* Use the `_allgather` helper everywhere, and handle `numbers.Number` in `_allgather`.
+* Added the `pylops_mpi.proximal.MPISimplex` proximal operator and operators to stack prox operators vertically.
+* Fixed NCCL communication of booleans by casting to `uint8` and back to `bool`.
+* Made `pylops_mpi.basicoperators.MPILaplacian` faster by skipping the weights when they are equal to 1.
+* Made `pylops_mpi.basicoperators.MPIBlockDiag`, `pylops_mpi.basicoperators.MPIVStack` and the `reshaped` decorator faster and lighter on memory by avoiding extra copies
+
 # 0.8.0
 * Added `pylops_mpi.proximal.proximal.MPIL21` proximal operator.
-* Added `pylops__mpi.proximal.optimization.PrimalDual` solver.
+* Added `pylops_mpi.proximal.optimization.PrimalDual` solver.
 * Added precomposition and postcomposition to `pylops_mpi.proximal.MPIProxOperator`.
 * Fixed DeprecationWarning from `float()` on `norm` and `dot` results by returning true scalars
 * Fixed the import of PyProximal’s `_x0z0_init` to work with both before and after v0.13.0 releases.
