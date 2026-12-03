@@ -9,12 +9,13 @@ Version 0.9.0
 *Released on 04/12/2026*
 
 * Reduced memory use and communication in :class:`pylops_mpi.DistributedArray`, :class:`pylops_mpi.StackedDistributedArray` and the :func:`pylops_mpi.optimization.cg`, :func:`pylops_mpi.optimization.cgls` solvers through in-place arithmetic and fused reductions.
-* Fixed :func:`pylops_mpi.optimization.cgls` damping coefficient
 * Use the `_allgather` helper everywhere, and handle `numbers.Number` in `_allgather`.
 * Added the :class:`pylops_mpi.proximal.MPISimplex` proximal operator and operators to stack prox operators vertically.
-* Fixed NCCL communication of booleans by casting to `uint8` and back to `bool`.
 * Made :class:`pylops_mpi.basicoperators.MPILaplacian` faster by skipping the weights when they are equal to 1.
 * Made :class:`pylops_mpi.basicoperators.MPIBlockDiag`, :class:`pylops_mpi.basicoperators.MPIVStack` and the `reshaped` decorator faster and lighter on memory by avoiding extra copies
+* Fixed `zx` computation in :class:`pylops_mpi.proximal.optimization.PrimalDual._print_setup` method
+* Fixed :func:`pylops_mpi.optimization.cgls` damping coefficient
+* Fixed NCCL communication of booleans by casting to `uint8` and back to `bool`.
 
 Version 0.8.0
 -------------

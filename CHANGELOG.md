@@ -1,11 +1,12 @@
 # 0.9.0
 * Reduced memory use and communication in `pylops_mpi.DistributedArray`, `pylops_mpi.StackedDistributedArray` and the `pylops_mpi.optimization.cg` and `pylops_mpi.optimization.cgls` solvers through in-place arithmetic and fused reductions.
-* Fixed `pylops_mpi.optimization.cgls` damping coefficient
 * Use the `_allgather` helper everywhere, and handle `numbers.Number` in `_allgather`.
 * Added the `pylops_mpi.proximal.MPISimplex` proximal operator and operators to stack prox operators vertically.
-* Fixed NCCL communication of booleans by casting to `uint8` and back to `bool`.
 * Made `pylops_mpi.basicoperators.MPILaplacian` faster by skipping the weights when they are equal to 1.
 * Made `pylops_mpi.basicoperators.MPIBlockDiag`, `pylops_mpi.basicoperators.MPIVStack` and the `reshaped` decorator faster and lighter on memory by avoiding extra copies
+* Fixed `zx` computation in `pylops_mpi.proximal.optimization.PrimalDual._print_setup` method
+* Fixed `pylops_mpi.optimization.cgls` damping coefficient
+* Fixed NCCL communication of booleans by casting to `uint8` and back to `bool`.
 
 # 0.8.0
 * Added `pylops_mpi.proximal.proximal.MPIL21` proximal operator.
@@ -45,30 +46,30 @@
   communicator-agnostic calls to communication methods.
 * Added `pylops_mpi.utils._mpi` with implementations of MPI
   communication methods.
-* Added `kind="summa"` implementation in 
+* Added `kind="summa"` implementation in
   `pylops_mpi.basicoperators.MPIMatrixMult` operator.
 * Added `kind` paramter to all operators in `pylops_mpi.basicoperators.MPILaplacian`
 * Added `cp.cuda.Device().synchronize()` before any MPI call when using
   Cuda-Aware MPI.
-* Modified `pylops_mpi.utils._nccl.initialize_nccl_comm` to 
+* Modified `pylops_mpi.utils._nccl.initialize_nccl_comm` to
   handle nodes with more GPUs than ranks.
 * Fixed bug in `pylops_mpi.DistributedArray.__neg__` by
-  explicitely passing `base_comm_nccl` during internal creation 
+  explicitely passing `base_comm_nccl` during internal creation
   of distributed array .
 
 # 0.3.0
 * Added `pylops_mpi.basicoperators.MPIMatrixMult` operator.
-* Added NCCL support to all operators in :mod:`pylops_mpi.basicoperators`, 
+* Added NCCL support to all operators in :mod:`pylops_mpi.basicoperators`,
   and  `pylops_mpi.signalprocessing`.
 * Added ``base_comm_nccl`` in constructor of `pylops_mpi.DistributedArray`,
   to enable NCCL communication backend.
 * Added `pylops_mpi.utils.benchmark` subpackage providing methods
-  to decorate and mark functions / class methods to measure their execution 
+  to decorate and mark functions / class methods to measure their execution
   time.
 * Added `pylops_mpi.utils._nccl` subpackage implementing methods
   for NCCL communication backend.
 * Added `pylops_mpi.utils.deps` subpackage to safely import ``nccl``
-* Fixed partition in the creation of the output distributed array in 
+* Fixed partition in the creation of the output distributed array in
   `pylops_mpi.signalprocessing.MPIFredholm1`.
 
 # 0.2.0
