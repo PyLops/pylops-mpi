@@ -486,12 +486,25 @@
                   
   <section id="changelog">
 <span id="id1"></span><h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
+<section id="version-0-9-0">
+<h2>Version 0.9.0<a class="headerlink" href="#version-0-9-0" title="Link to this heading">#</a></h2>
+<p><em>Released on 04/12/2026</em></p>
+<ul class="simple">
+<li><p>Reduced memory use and communication in <a class="reference internal" href="api/generated/pylops_mpi.DistributedArray.html#pylops_mpi.DistributedArray" title="pylops_mpi.DistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.DistributedArray</span></code></a>, <a class="reference internal" href="api/generated/pylops_mpi.StackedDistributedArray.html#pylops_mpi.StackedDistributedArray" title="pylops_mpi.StackedDistributedArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.StackedDistributedArray</span></code></a> and the <code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.cg</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.cgls</span></code> solvers through in-place arithmetic and fused reductions.</p></li>
+<li><p>Fixed <code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.optimization.cgls</span></code> damping coefficient</p></li>
+<li><p>Use the <cite>_allgather</cite> helper everywhere, and handle <cite>numbers.Number</cite> in <cite>_allgather</cite>.</p></li>
+<li><p>Added the <a class="reference internal" href="api/generated/pylops_mpi.proximal.MPISimplex.html#pylops_mpi.proximal.MPISimplex" title="pylops_mpi.proximal.MPISimplex"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPISimplex</span></code></a> proximal operator and operators to stack prox operators vertically.</p></li>
+<li><p>Fixed NCCL communication of booleans by casting to <cite>uint8</cite> and back to <cite>bool</cite>.</p></li>
+<li><p>Made <a class="reference internal" href="api/generated/pylops_mpi.basicoperators.MPILaplacian.html#pylops_mpi.basicoperators.MPILaplacian" title="pylops_mpi.basicoperators.MPILaplacian"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.basicoperators.MPILaplacian</span></code></a> faster by skipping the weights when they are equal to 1.</p></li>
+<li><p>Made <a class="reference internal" href="api/generated/pylops_mpi.basicoperators.MPIBlockDiag.html#pylops_mpi.basicoperators.MPIBlockDiag" title="pylops_mpi.basicoperators.MPIBlockDiag"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.basicoperators.MPIBlockDiag</span></code></a>, <a class="reference internal" href="api/generated/pylops_mpi.basicoperators.MPIVStack.html#pylops_mpi.basicoperators.MPIVStack" title="pylops_mpi.basicoperators.MPIVStack"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.basicoperators.MPIVStack</span></code></a> and the <cite>reshaped</cite> decorator faster and lighter on memory by avoiding extra copies</p></li>
+</ul>
+</section>
 <section id="version-0-8-0">
 <h2>Version 0.8.0<a class="headerlink" href="#version-0-8-0" title="Link to this heading">#</a></h2>
 <p><em>Released on 21/10/2026</em></p>
 <ul class="simple">
 <li><p>Added <code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.proximal.proximal.MPIL21</span></code> proximal operator.</p></li>
-<li><p>Added <code class="xref py py-func docutils literal notranslate"><span class="pre">pylops__mpi.proximal.optimization.PrimalDual</span></code> solver.</p></li>
+<li><p>Added <code class="xref py py-func docutils literal notranslate"><span class="pre">pylops_mpi.proximal.optimization.PrimalDual</span></code> solver.</p></li>
 <li><p>Added precomposition and postcomposition to <a class="reference internal" href="api/generated/pylops_mpi.proximal.MPIProxOperator.html#pylops_mpi.proximal.MPIProxOperator" title="pylops_mpi.proximal.MPIProxOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">pylops_mpi.proximal.MPIProxOperator</span></code></a>.</p></li>
 <li><p>Fixed DeprecationWarning from <cite>float()</cite> on <cite>norm</cite> and <cite>dot</cite> results by returning true scalars</p></li>
 <li><p>Fixed the import of PyProximal’s <cite>_x0z0_init</cite> to work with both before and after v0.13.0 releases.</p></li>
@@ -656,6 +669,7 @@ for NCCL communication backend.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-9-0">Version 0.9.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-8-0">Version 0.8.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-7-0">Version 0.7.0</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-0-6-1">Version 0.6.1</a></li>
