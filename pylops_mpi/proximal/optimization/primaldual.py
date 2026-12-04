@@ -190,7 +190,7 @@ def PrimalDual(
                 pf, pg = proxf(x), proxg(A.matvec(x))
                 pf = 0.0 if isinstance(pf, bool) else pf
                 pg = 0.0 if isinstance(pg, bool) else pg
-                zx = 0.0 if z is None else np.dot(z, x)
+                zx = 0.0 if z is None else z.dot(x)
                 if rank == 0:
                     msg = "%6g  %12.5e  %10.3e  %10.3e  %10.3e      %10.3e" % (
                         iiter + 1,
