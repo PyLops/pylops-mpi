@@ -299,7 +299,7 @@ is solved using both the :py:class:`pylops_mpi.proximal.optimization.primal.ADMM
         99        6.1544e-01         6.5026e-01     6.5026e-01
        100        6.1561e-01         6.4212e-01     6.4212e-01
 
-    Iterations = 100        Total time (s) = 15.94
+    Iterations = 100        Total time (s) = 24.40
     -----------------------------------------------------------------
 
 
@@ -371,7 +371,7 @@ is solved using both the :py:class:`pylops_mpi.proximal.optimization.primal.ADMM
         99         6.3033e-01         1.9903e+02
        100         6.3026e-01         1.9777e+02
 
-    Iterations = 100        Total time (s) = 31.72
+    Iterations = 100        Total time (s) = 47.71
     -------------------------------------------------------
 
 
@@ -474,7 +474,7 @@ TV-Regularized inversion with ADMM
         39   6.15411e-01   3.706e+01   4.696e+02   5.067e+02
         40   6.11217e-01   3.646e+01   4.687e+02   5.051e+02
 
-    Total time (s) = 233.36
+    Total time (s) = 334.13
     ---------------------------------------------------------
 
 
@@ -557,7 +557,7 @@ TV-Regularized inversion with ADMM
         39   6.19679e-01   2.094e+01   4.540e+02   0.000e+00       4.749e+02
         40   6.19710e-01   2.073e+01   4.530e+02   0.000e+00       4.738e+02
 
-    Total time (s) = 72.33
+    Total time (s) = 104.47
     ---------------------------------------------------------
 
 
@@ -727,7 +727,7 @@ in the repository.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (6 minutes 28.382 seconds)
+   **Total running time of the script:** (9 minutes 22.104 seconds)
 
 
 .. _sphx_glr_download_tutorials_poststack.py:
