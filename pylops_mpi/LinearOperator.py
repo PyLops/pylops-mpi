@@ -7,7 +7,7 @@ from typing import Callable, Optional
 from scipy.sparse._sputils import isintlike, isshape
 from scipy.sparse.linalg._interface import _get_dtype
 
-from pylops import LinearOperator
+from pylops import LinearOperator, get_ndarray_multiplication
 from pylops.utils import DTypeLike, ShapeLike
 
 from pylops_mpi import DistributedArray
@@ -270,11 +270,29 @@ class MPILinearOperator:
             )
             return Op
         else:
-            if x is None or x.ndim == 1:
-                return self.matvec(x)
+            if not get_ndarray_multiplication() and (
+                    x.ndim > 2 or (x.ndim == 2 and x.shape[0] != self.shape[1])
+            ):
+                msg = (
+                    "Operator can only be applied to 1D vectors or 2D matrices. "
+                    "Enable ndarray multiplication with pylops.set_ndarray_multiplication(True)."
+                )
+                raise ValueError(msg)
+            is_dims_shaped = x.global_shape == self.dims
+            if is_dims_shaped:
+                # (dims1, ..., dimsK) => (dims1 * ... * dimsK,) == self.shape
+                x = x.ravel()
+            if x.ndim == 1:
+                y = self.matvec(x)
+                return y
             else:
-                raise ValueError('expected 1-d DistributedArray, got %r'
-                                 % x.global_shape)
+                msg = (
+                    "Wrong shape.\nFor vector multiplication, expects either a 1d "
+                    "array or, an ndarray of size `dims` when `dims` and `dimsd` "
+                    "both are available.\n"
+                    f"Instead, received an array of shape {x.shape}."
+                )
+                raise ValueError(msg)
 
     def adjoint(self):
         """Adjoint MPI LinearOperator
