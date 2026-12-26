@@ -33,3 +33,5 @@ def test_ci_device_info():
         "cuda_home": os.environ.get("CUDA_HOME"),
     }
     raise AssertionError("CI_DEVICE_INFO " + json.dumps(info))
+
+# refresh
