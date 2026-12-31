@@ -97,6 +97,108 @@ par4j = {
 
 
 @pytest.mark.mpi(min_size=2)
+@pytest.mark.parametrize("partition", [Partition.BROADCAST, Partition.SCATTER])
+@pytest.mark.parametrize("tau,beta", [(None, 0.5), (2.0, 0.25)])
+@pytest.mark.parametrize("acceleration,eta", [(None, 1.0), ("fista", 0.75)])
+def test_proximalgradient_backtracking(partition, tau, beta, acceleration, eta):
+    """Compare adaptive steps against serial for rank-dependent curvature."""
+    A = np.diag(np.array([2.0 + rank, 3.0 + rank]))
+    As = comm.allgather(A)
+    if partition == Partition.BROADCAST:
+        op = MPIVStack([MatrixMult(A)])
+        serial_op = MatrixMult(np.vstack(As))
+        nx = 2
+    else:
+        op = MPIBlockDiag([MatrixMult(A)])
+        serial_op = BlockDiag([MatrixMult(a) for a in As])
+        nx = 2 * size
+    truth = DistributedArray(nx, partition=partition, engine=backend)
+    truth[:] = np.array([1.0, -2.0])
+    truth_global = truth.asarray()
+    x0 = truth.copy()
+    x0[:] = 0.0
+    data = op @ truth
+    proxf = MPIL2(Op=op, b=data, x0=x0)
+    proxg = MPIProxOperator(L1(sigma=0.1))
+    fserial = L2(Op=serial_op, b=serial_op @ truth_global)
+    gserial = L1(sigma=0.1)
+    niter = 8
+    epsg = np.linspace(0.5, 1.0, niter)
+    distributed_history = []
+    serial_history = []
+    x = MPIProximalGradient(
+        proxf,
+        proxg,
+        x0,
+        tau=tau,
+        backtracking=tau is not None,
+        beta=beta,
+        acceleration=acceleration,
+        eta=eta,
+        niter=niter,
+        epsg=epsg,
+        callback=lambda x: distributed_history.append(x.asarray().copy()),
+    )
+    expected = ProximalGradient(
+        fserial,
+        gserial,
+        np.zeros_like(truth_global),
+        tau=tau,
+        backtracking=tau is not None,
+        beta=beta,
+        acceleration=acceleration,
+        eta=eta,
+        niter=niter,
+        epsg=epsg,
+        callback=lambda x: serial_history.append(x.copy()),
+    )
+    assert isinstance(x, DistributedArray)
+    assert_allclose(x.asarray(), expected, atol=1e-7, rtol=1e-5)
+    assert_allclose(
+        np.stack(distributed_history), np.stack(serial_history), atol=1e-7, rtol=1e-5
+    )
+    assert proxf(x) + proxg(x) < proxf(x0) + proxg(x0)
+
+
+@pytest.mark.mpi(min_size=2)
+@pytest.mark.parametrize("partition", [Partition.BROADCAST, Partition.SCATTER])
+def test_proximalgradient_backtracking_complex_stacked(partition):
+    """The majorant uses the real Hermitian product for complex models."""
+    nx = 2 if partition == Partition.BROADCAST else 2 * size
+    data = [
+        DistributedArray(nx, partition=partition, dtype="complex128", engine=backend)
+        for _ in range(2)
+    ]
+    data[0][:] = np.array([1.0 + 2.0j, -2.0j])
+    data[1][:] = np.array([-2.0 + 1.0j, 3.0j])
+    b = StackedDistributedArray(data)
+    x0 = b.copy()
+    for part in x0.distarrays:
+        part[:] = 0
+    proxf = MPIL2(b=b, sigma=12.0)
+    proxg = MPIProxOperator(L1(sigma=0.1))
+    x = MPIProximalGradient(proxf, proxg, x0, niter=1)
+    # The first acceptable tau is 1/16 (strictly below 1/12). The
+    # step is soft thresholding of 12/16 times the data.
+    expected = L1(sigma=0.1).prox(0.75 * b.asarray(), 1.0 / 16.0)
+    assert isinstance(x, StackedDistributedArray)
+    assert_allclose(x.asarray(), expected, rtol=1e-10, atol=1e-10)
+
+
+@pytest.mark.mpi(min_size=2)
+def test_proximalgradient_backtracking_rejects_exhausted_trials():
+    """A rejected step must not be returned when the trial budget runs out."""
+    data = DistributedArray(size, partition=Partition.SCATTER, engine=backend)
+    data[:] = 1.0
+    x0 = data.copy()
+    x0[:] = 0.0
+    proxf = MPIL2(b=data, sigma=16.0)
+    proxg = MPIProxOperator(L1(sigma=0.1))
+    with pytest.raises(RuntimeError, match="Backtracking failed"):
+        MPIProximalGradient(proxf, proxg, x0, niter=1, niterback=1)
+
+
+@pytest.mark.mpi(min_size=2)
 @pytest.mark.parametrize(
     "par", [(par1), (par1j), (par2), (par2j), (par3), (par3j), (par4), (par4j)]
 )
