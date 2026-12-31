@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pyproximal
+from mpi4py import MPI
 from pylops.utils.backend import to_numpy
 from pylops.utils.typing import NDArray
 
@@ -27,6 +28,33 @@ if TYPE_CHECKING:
     from pylops_mpi.LinearOperator import MPILinearOperator
 
 
+def _backtracking(
+    x: DistributedArray | StackedDistributedArray,
+    tau: float,
+    proxf: MPIProxOperator,
+    proxg: MPIProxOperator,
+    epsg: float,
+    beta: float,
+    niterback: int,
+) -> tuple[DistributedArray | StackedDistributedArray, float]:
+    """Find a step satisfying the smooth objective's quadratic majorant."""
+    fx = proxf(x)
+    grad = proxf.grad(x)
+    for _ in range(niterback):
+        z = proxg.prox(x - tau * grad, epsg * tau)
+        delta = z - x
+        ftilde = fx + np.real(grad.dot(delta, vdot=True)) + delta.norm() ** 2 / (
+            2.0 * tau
+        )
+        # The function, dot product and norm include contributions across ranks.
+        # All ranks must accept or retry together before another collective call.
+        accepted = proxf(z) <= ftilde
+        if x.base_comm.allreduce(bool(accepted), op=MPI.LAND):
+            return z, tau
+        tau *= beta
+    raise RuntimeError("Backtracking failed to find a suitable step size")
+
+
 def ProximalGradient(
     proxf: MPIProxOperator,
     proxg: MPIProxOperator,
@@ -41,6 +69,9 @@ def ProximalGradient(
     callback: Callable[[DistributedArray | StackedDistributedArray], None]
     | None = None,
     show: bool = False,
+    *,
+    backtracking: bool = False,
+    beta: float = 0.5,
 ) -> DistributedArray | StackedDistributedArray:
     r"""Proximal gradient (optionally accelerated)
 
@@ -71,13 +102,15 @@ def ProximalGradient(
     tau : :obj:`float`, optional
         Positive scalar weight, which should satisfy the following condition
         to guarantees convergence: :math:`\tau  \in (0, 1/L]` where ``L`` is
-        the Lipschitz constant of :math:`\nabla f`.
+        the Lipschitz constant of :math:`\nabla f`. If ``tau=None``, use
+        backtracking starting from 1.0.
     eta : :obj:`float`, optional
         Relaxation parameter (must be between 0 and 1, 0 excluded).
     niter : :obj:`int`, optional
         Number of iterations of iterative scheme
     niterback : :obj:`int`, optional
-        Max number of iterations of backtracking
+        Max number of trial steps per backtracking iteration. If none satisfies
+        the quadratic majorant, a RuntimeError is raised.
     acceleration : :obj:`str`, optional
         Acceleration (``None``, ``vandenberghe`` or ``fista``)
     tol : :obj:`float`, optional
@@ -89,6 +122,11 @@ def ProximalGradient(
         where ``x`` is the current model vector
     show : :obj:`bool`, optional
         Display iterations log
+    backtracking : :obj:`bool`, optional
+        Force backtracking even when ``tau`` is supplied. The accepted step
+        is used as the initial guess on the next iteration.
+    beta : :obj:`float`, optional
+        Backtracking shrink factor, strictly between zero and one.
 
     Returns
     -------
@@ -101,6 +139,17 @@ def ProximalGradient(
 
     """
     rank = x0.rank
+
+    if tau is None:
+        tau = 1.0
+        backtracking = True
+    if backtracking:
+        if not 0 < beta < 1:
+            raise ValueError("beta must be between 0 and 1 (exclusive)")
+        if niterback < 1:
+            raise ValueError("niterback must be positive")
+        if not np.isfinite(tau) or tau <= 0:
+            raise ValueError("tau must be positive and finite")
 
     # check if epgs is a vector
     epsg = np.asarray(epsg, dtype=float)
@@ -151,7 +200,11 @@ def ProximalGradient(
         xold = x.copy()
 
         # proximal step
-        if eta == 1.0:
+        if backtracking:
+            x, tau = _backtracking(y, tau, proxf, proxg, epsg[iiter], beta, niterback)
+            if eta != 1.0:
+                x = x + eta * (proxg.prox(x - tau * proxf.grad(x), epsg[iiter] * tau) - x)
+        elif eta == 1.0:
             x = proxg.prox(y - tau * proxf.grad(y), epsg[iiter] * tau)
         else:
             x = x + eta * (proxg.prox(x - tau * proxf.grad(x), epsg[iiter] * tau) - x)
